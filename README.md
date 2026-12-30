@@ -42,6 +42,7 @@ There's no horse here, so the girth hangs round an imaginary one. The horse's he
 
 Open one of the files. Every piece keeps its modifiers.
 
+- **The files open at Standard detail,** which leaves out the stitching. For close-ups, set **Detail** to Hero on each piece, or build the ready-made Hero version.
 - **Age it** with **Edge wear**, **Dirt**, **Creases** and **Seed** on each piece. A different seed makes a second saddle look like its own.
 - **Reshape a strap** by editing its curve.
 - **Some straps refit themselves.** The straps that hold the girth lie under the flaps, and on the ground the girth lies over the seat. They use [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface), so they follow if the leather changes shape. Keep the saddle's pieces in the scene with them.
@@ -127,5 +128,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.1:** the thumbnail shows the stitching again, and the readme says how to see it. The saddles are the same as in 2.0.0
 - **2.0.0:** now built from recipes, one for each position, instead of its own scripts. Each position is now in its own file. The girth and its straps now lie on the leather, so the girth follows the seat more closely, and its straps no longer sink into the pads. Everything else looks the same. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0
 - **1.0.0:** first version
