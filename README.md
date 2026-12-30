@@ -19,21 +19,14 @@ git clone https://github.com/StoryUniverseStudio/riding-saddle
 python3 asset-format/asset_tool.py fetch riding-saddle
 ```
 
-Then append one of these collections from the file you need:
+Then link or append one of these collections:
 
-| Collection | For | Faces at Hero | Standard | Background |
-|---|---|---|---|---|
-| Riding saddle, on a horse | Riding, or a saddle rack | 1,461,404 | 108,042 | 4,339 |
-| Riding saddle, on the ground | Camps and stables | 1,351,054 | 99,550 | 4,135 |
+| Collection | File | For |
+|---|---|---|
+| **Riding saddle, on a horse** | `Riding saddle, on a horse.blend` | Riding, or a saddle rack |
+| **Riding saddle, on the ground** | `Riding saddle, on the ground.blend` | Camps and stables |
 
-| File | For |
-|---|---|
-| `Riding saddle - Hero.blend` | Close-ups |
-| `Riding saddle - Standard.blend` | Normal shots |
-| `Riding saddle - Background.blend` | Filling a scene |
-| `Riding saddle.blend` | Changing the saddle |
-
-Both collections are in the same place in each file, so append just the one you want. Move or turn it with its empty. Made and tested in Blender 5.3. Older versions haven't been tested.
+The files have no scripts inside. Move or turn a saddle with its empty. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ![The saddle on the ground, with its girth thrown over the seat](images/on-the-ground.jpg)
 
@@ -47,11 +40,12 @@ There's no horse here, so the girth hangs round an imaginary one. The horse's he
 
 ## Changing it
 
-Open `Riding saddle.blend`, which keeps every modifier.
+Open one of the files. Every piece keeps its modifiers.
 
 - **Age it** with **Edge wear**, **Dirt**, **Creases** and **Seed** on each piece. A different seed makes a second saddle look like its own.
 - **Reshape a strap** by editing its curve.
-- **Nothing follows anything else.** If you resize the saddle, change the sizes in `source/riding_saddle.py` and run the build script, which fits the straps again.
+- **Some straps refit themselves.** The straps that hold the girth lie under the flaps, and on the ground the girth lies over the seat. They use [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface), so they follow if the leather changes shape. Keep the saddle's pieces in the scene with them.
+- **The rest stay where they are:** the stirrup straps, the buckles and everything on them. If you resize the saddle, move those yourself.
 
 ![Close-up of a stirrup strap and its buckle](images/close-up.jpg)
 
@@ -68,25 +62,32 @@ Open `Riding saddle.blend`, which keeps every modifier.
 | Part | Repository |
 |---|---|
 | Seat, skirts, flaps and pads | [Saddle](https://github.com/StoryUniverseStudio/saddle), [Leather](https://github.com/StoryUniverseStudio/leather) and [Canvas](https://github.com/StoryUniverseStudio/canvas) |
-| Straps and girth | [Leather strap](https://github.com/StoryUniverseStudio/leather-strap) |
+| Straps and girth | [Leather strap](https://github.com/StoryUniverseStudio/leather-strap) and [Lay on surface](https://github.com/StoryUniverseStudio/lay-on-surface) |
 | Buckles | [Metal buckle](https://github.com/StoryUniverseStudio/metal-buckle) and [Forged iron](https://github.com/StoryUniverseStudio/forged-iron) |
 | Stirrups | [Metal stirrup](https://github.com/StoryUniverseStudio/metal-stirrup) and [Forged iron](https://github.com/StoryUniverseStudio/forged-iron) |
 | Nails | [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) and [Brass](https://github.com/StoryUniverseStudio/brass) |
 
-## Getting the Hero file
-
-`Riding saddle - Hero.blend` is 101 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/riding-saddle/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch riding-saddle`. It downloads the file and checks it.
-- **Or by hand:** download `Riding.saddle.-.Hero.blend` from the release, rename it to `Riding saddle - Hero.blend`, and put it in this folder.
-
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch riding-saddle --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. Each position is described in its own file, such as `Riding saddle, on a horse.json`, which lists the parts, their settings and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from them:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch riding-saddle --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "riding-saddle/Riding saddle, on a horse.json" --make adjustable
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "riding-saddle/Riding saddle, on the ground.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Riding saddle, on a horse:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces on a horse | On the ground |
+|---|---|---|---|
+| Hero | Close-ups | 1,461,648 | 1,347,454 |
+| Standard | Normal shots | 108,074 | 99,270 |
+| Background | Filling a scene | 4,339 | 4,115 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.6.2/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -116,9 +117,9 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipes, and the scripts behind the models and materials, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
-- **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
+- **What isn't from this process:** the texture images, which are the work of Rob Tuytel and ambientCG, as credited above.
 
 ## Licence
 
@@ -126,4 +127,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from recipes, one for each position, instead of its own scripts. Each position is now in its own file. The girth and its straps now lie on the leather, so the girth follows the seat more closely, and its straps no longer sink into the pads. Everything else looks the same. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0
 - **1.0.0:** first version
