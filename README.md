@@ -128,6 +128,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.3:** rebuilt with the newest version of every part, including Leather 1.1.0. Fixes the straps, whose saved settings were mixed up by Leather strap 1.4.0: some lost their holes or had the wrong ends, and all opened at Hero detail. They look as they did before that update
 - **2.0.2:** its file list names the newest version of every part, and its recipe passes the new check on moving parts. It looks and works the same as before
 - **2.0.1:** the thumbnail shows the stitching again, and the readme says how to see it. The saddles are the same as in 2.0.0
 - **2.0.0:** now built from recipes, one for each position, instead of its own scripts. Each position is now in its own file. The girth and its straps now lie on the leather, so the girth follows the seat more closely, and its straps no longer sink into the pads. Everything else looks the same. Ready-made files are no longer stored here, because the recipes can build them. The old files and scripts are in version 1.0.0
